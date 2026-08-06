@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Title Meta -->
+    <meta charset="utf-8" />
+    <title>Punjab hotel | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fully responsive  Punjab hotel  admin panel"
+    />
+    <meta name="Punjab hotel " content=" Punjab hotel " />
+    <meta name="keywords" content=" Punjab hotel " />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo.webp" />
+
+    <!-- Vendor css (Require in all Page) -->
+    <link href="assets/css/vendor.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Icons css (Require in all Page) -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css (Require in all Page) -->
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Theme Config js (Require in all Page) -->
+    <script src="assets/js/config.js"></script>
+    <link
+      href="https://unpkg.com/boxicons/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1c2b3a;
+        --navy: #0f2a43;
+        --navy-2: #16395a;
+        --gold: #b8873a;
+        --gold-light: #f4e8d4;
+        --paper: #f7f5f0;
+        --line: #e4e0d6;
+        --ok: #1e7d4f;
+        --bad: #b23b3b;
+        --warn: #a5720f;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .top-bar {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+        color: #fff;
+        padding: 28px 0 60px;
+      }
+      .top-bar h4 {
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .top-bar .sub {
+        opacity: 0.75;
+        font-size: 0.85rem;
+        margin-top: 2px;
+      }
+      .enq-id {
+        font-family: "Courier New", monospace;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+      .shell {
+        margin-top: -42px;
+      }
+      .sec-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 22px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 42, 67, 0.05);
+      }
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        background: var(--gold-light);
+        border-bottom: 1px solid var(--line);
+      }
+      .sec-head i {
+        color: var(--gold);
+        font-size: 1rem;
+        width: 20px;
+        text-align: center;
+      }
+      .sec-head h6 {
+        margin: 0;
+        font-weight: 700;
+        color: var(--navy);
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+      }
+      .sec-body {
+        padding: 20px;
+      }
+      .field-box {
+        border: 1px solid var(--line);
+        background: #fbfaf7;
+        border-radius: 8px;
+        padding: 10px 14px;
+        height: 100%;
+      }
+      .field-box p {
+        margin: 0 0 3px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #8a8478;
+        font-weight: 600;
+      }
+      .field-box h6 {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--ink);
+        word-break: break-word;
+      }
+      .field-box h6.muted-val {
+        color: #a9a49a;
+        font-weight: 500;
+        font-style: italic;
+      }
+      .badge-verified {
+        background: rgba(30, 125, 79, 0.12);
+        color: var(--ok);
+        border: 1px solid rgba(30, 125, 79, 0.3);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .badge-not-verified {
+        background: rgba(178, 59, 59, 0.1);
+        color: var(--bad);
+        border: 1px solid rgba(178, 59, 59, 0.28);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .badge-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .st-paid {
+        background: rgba(30, 125, 79, 0.12);
+        color: var(--ok);
+        border: 1px solid rgba(30, 125, 79, 0.3);
+      }
+      .st-partial {
+        background: rgba(165, 114, 15, 0.12);
+        color: var(--warn);
+        border: 1px solid rgba(165, 114, 15, 0.3);
+      }
+      .st-pending {
+        background: rgba(178, 59, 59, 0.1);
+        color: var(--bad);
+        border: 1px solid rgba(178, 59, 59, 0.28);
+      }
+      .doc-thumb {
+        border: 1px dashed #c9c3b6;
+        border-radius: 8px;
+        padding: 18px;
+        text-align: center;
+        color: #a29c8f;
+        background: #fbfaf7;
+      }
+      .doc-thumb i {
+        font-size: 1.6rem;
+        display: block;
+        margin-bottom: 6px;
+        color: #c2a15a;
+      }
+      .doc-thumb span {
+        font-size: 0.75rem;
+      }
+      @media print {
+        .top-bar {
+          background: var(--navy) !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- START Wrapper -->
+    <div class="wrapper">
+      <!-- ========== Topbar Start ========== -->
+      <header class="topbar">
+        <div class="container-fluid">
+          <div class="navbar-header">
+            <div class="d-flex align-items-center">
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <button type="button" class="button-toggle-menu me-2">
+                  <iconify-icon
+                    icon="solar:hamburger-menu-broken"
+                    class="fs-24 align-middle"
+                  ></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <h4 class="fw-bold topbar-button pe-none text-uppercase mb-0">
+                  Welcome To Punjab hotel !
+                </h4>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+              <!-- User -->
+              <div class="dropdown topbar-item">
+                <a
+                  type="button"
+                  class="topbar-button"
+                  id="page-header-user-dropdown"
+                  data-bs-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <span class="d-flex align-items-center">
+                    <img
+                      class="rounded-circle"
+                      width="32"
+                      src="assets/images/users/avatar-1.jpg"
+                      alt="avatar-3"
+                    />
+                  </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <!-- item-->
+                  <h6 class="dropdown-header">Welcome Punjab hotel!</h6>
+
+                  <div class="dropdown-divider my-1"></div>
+
+                  <a class="dropdown-item text-danger" href="auth-signin.html">
+                    <i class="bx bx-log-out fs-18 align-middle me-1"></i
+                    ><span class="align-middle">Logout</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========== App Menu Start ========== -->
+      <div class="main-nav">
+        <!-- Sidebar Logo -->
+        <div class="logo-box">
+          <a href="index.html" class="logo-light">
+            <img
+              src="assets/images/logo.webp"
+              class="logo-lg"
+              alt="logo light"
+              style="width: 80px; height: 80px"
+            />
+          </a>
+        </div>
+
+        <!-- Menu Toggle Button (sm-hover) -->
+        <button
+          type="button"
+          class="button-sm-hover"
+          aria-label="Show Full Sidebar"
+        >
+          <iconify-icon
+            icon="solar:double-alt-arrow-right-bold-duotone"
+            class="button-sm-hover-icon"
+          ></iconify-icon>
+        </button>
+
+        <div class="scrollbar" data-simplebar>
+          <ul class="navbar-nav" id="navbar-nav">
+            <li class="menu-title">General</li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:widget-5-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Dashboard </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="add-booking.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:calendar-add-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text">Add Booking </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="booking-list.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:checklist-minimalistic-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Booking List </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:settings-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Settings </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- ========== App Menu End ========== -->
+
+      <div class="page-content">
+        <!-- Start Container Fluid -->
+        <div class="container-xxl">
+          <div class="card p-3">
+            <div class="top-bar">
+              <div
+                class="container-xxl d-flex justify-content-between align-items-center flex-wrap gap-2"
+              >
+                <div class="">
+                  <h4 class="fw-bold text-warning">Hotel Enquiry — Details</h4>
+                  <div class="text-white">Submitted enquiry record</div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="enq-id">ENQ-000123</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="container-xxl shell pb-5">
+              <!-- Guest Information -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-user"></i>
+                  <h6>Guest Information</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Full Name</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Mobile Number</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Email Address</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Date of Birth</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Gender</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Nationality</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>ID Proof Type</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>ID Proof Number</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DigiLocker Verification -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <h6>DigiLocker Verification</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3 align-items-stretch">
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Verification Status</p>
+                        <span class="badge-verified"
+                          ><i class="fa-solid fa-circle-check me-1"></i
+                          >Verified</span
+                        >
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>DigiLocker Document Type</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>DigiLocker Reference ID</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Verification Date &amp; Time</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <div class="field-box">
+                        <p>Verified Name</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <div class="field-box">
+                        <p>Verified DOB</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-12">
+                      <div class="field-box">
+                        <p>Verified Address</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Booking Details -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-bed"></i>
+                  <h6>Booking Details</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Check-in Date</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Check-out Date</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Number of Nights</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Number of Rooms</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Number of Adults</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Number of Children</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Room Type</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Bed Preference</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Purpose of Stay</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <h6>Address</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Country</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>State</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>City</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>PIN Code</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="field-box">
+                        <p>Full Address</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Information -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <h6>Payment Information</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Estimated Amount</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Advance Amount</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Payment Method</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Payment Status</p>
+                        <span class="badge-status st-partial">Partial</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional Information -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <h6>Additional Information</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-6 col-12">
+                      <div class="field-box">
+                        <p>Special Requests</p>
+                        <h6 class="muted-val">None specified</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Food Preference</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Referral Source</p>
+                        <h6>—</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>GST Number</p>
+                        <h6 class="muted-val">Not provided</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                      <div class="field-box">
+                        <p>Company Name</p>
+                        <h6 class="muted-val">Not provided</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Uploaded Documents -->
+              <div class="sec-card">
+                <div class="sec-head">
+                  <i class="fa-solid fa-paperclip"></i>
+                  <h6>Uploaded Documents</h6>
+                </div>
+                <div class="sec-body">
+                  <div class="row g-3">
+                    <div class="col-md-4 col-6">
+                      <div class="doc-thumb">
+                        <i class="fa-solid fa-image"></i
+                        ><span>Guest Photo</span>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <div class="doc-thumb">
+                        <i class="fa-solid fa-id-card"></i
+                        ><span>ID Proof Upload</span>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <div class="doc-thumb">
+                        <i class="fa-solid fa-file-lines"></i
+                        ><span>Additional Documents</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Container Fluid -->
+
+        <!-- ========== Footer Start ========== -->
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 text-center">
+                <script>
+                  document.write(new Date().getFullYear());
+                </script>
+                &copy; All Rights Reserved. Design & Developed by
+                <iconify-icon
+                  icon="iconamoon:heart-duotone"
+                  class="fs-18 align-middle text-danger"
+                ></iconify-icon>
+                <a href="#" class="fw-bold footer-text" target="_blank"
+                  >Punjab hotel
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+        <!-- ========== Footer End ========== -->
+      </div>
+    </div>
+    <!-- END Wrapper -->
+
+    <!-- Vendor Javascript (Require in all Page) -->
+    <script src="assets/js/vendor.js"></script>
+
+    <!-- App Javascript (Require in all Page) -->
+    <script src="assets/js/app.js"></script>
+
+    <!-- Vector Map Js -->
+    <script src="assets/vendor/jsvectormap/js/jsvectormap.min.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world-merc.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world.js"></script>
+
+    <!-- Dashboard Js -->
+    <script src="assets/js/pages/dashboard.js"></script>
+  </body>
+</html>

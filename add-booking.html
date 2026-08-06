@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Title Meta -->
+    <meta charset="utf-8" />
+    <title>Punjab hotel | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fully responsive  Punjab hotel  admin panel"
+    />
+    <meta name="ALTHARWANEYA INTEGRATED SOLUTIONS" content=" Punjab hotel " />
+    <meta name="keywords" content=" Punjab hotel " />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo.webp" />
+
+    <!-- Vendor css (Require in all Page) -->
+    <link href="assets/css/vendor.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Icons css (Require in all Page) -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css (Require in all Page) -->
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Theme Config js (Require in all Page) -->
+    <script src="assets/js/config.js"></script>
+    <link
+      href="https://unpkg.com/boxicons/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- START Wrapper -->
+    <div class="wrapper">
+      <!-- ========== Topbar Start ========== -->
+      <header class="topbar">
+        <div class="container-fluid">
+          <div class="navbar-header">
+            <div class="d-flex align-items-center">
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <button type="button" class="button-toggle-menu me-2">
+                  <iconify-icon
+                    icon="solar:hamburger-menu-broken"
+                    class="fs-24 align-middle"
+                  ></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <h4 class="fw-bold topbar-button pe-none text-uppercase mb-0">
+                  Welcome To Punjab hotel !
+                </h4>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+              <!-- User -->
+              <div class="dropdown topbar-item">
+                <a
+                  type="button"
+                  class="topbar-button"
+                  id="page-header-user-dropdown"
+                  data-bs-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <span class="d-flex align-items-center">
+                    <img
+                      class="rounded-circle"
+                      width="32"
+                      src="assets/images/users/avatar-1.jpg"
+                      alt="avatar-3"
+                    />
+                  </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <!-- item-->
+                  <h6 class="dropdown-header">Welcome Punjab hotel!</h6>
+
+                  <div class="dropdown-divider my-1"></div>
+
+                  <a class="dropdown-item text-danger" href="auth-signin.html">
+                    <i class="bx bx-log-out fs-18 align-middle me-1"></i
+                    ><span class="align-middle">Logout</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========== App Menu Start ========== -->
+      <div class="main-nav">
+        <!-- Sidebar Logo -->
+        <div class="logo-box">
+          <a href="index.html" class="logo-light">
+            <img
+              src="assets/images/logo.webp"
+              class="logo-lg"
+              alt="logo light"
+              style="width: 80px; height: 80px"
+            />
+          </a>
+        </div>
+
+        <!-- Menu Toggle Button (sm-hover) -->
+        <button
+          type="button"
+          class="button-sm-hover"
+          aria-label="Show Full Sidebar"
+        >
+          <iconify-icon
+            icon="solar:double-alt-arrow-right-bold-duotone"
+            class="button-sm-hover-icon"
+          ></iconify-icon>
+        </button>
+
+        <div class="scrollbar" data-simplebar>
+          <ul class="navbar-nav" id="navbar-nav">
+            <li class="menu-title">General</li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:widget-5-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Dashboard </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="add-booking.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:calendar-add-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text">Add Booking </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="booking-list.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:checklist-minimalistic-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Booking List </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:settings-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Settings </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- ========== App Menu End ========== -->
+
+      <div class="page-content">
+        <!-- Start Container Fluid -->
+        <div class="container-xxl">
+          <div class="row">
+            <div class="col-xl-12 col-lg-12">
+              <!-- Guest Information -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">👤 Guest Information</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="fullName" class="form-label"
+                          >Full Name</label
+                        >
+                        <input
+                          type="text"
+                          id="fullName"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="mobileNumber" class="form-label"
+                          >Mobile Number</label
+                        >
+                        <input
+                          type="tel"
+                          id="mobileNumber"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="emailAddress" class="form-label"
+                          >Email Address</label
+                        >
+                        <input
+                          type="email"
+                          id="emailAddress"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="dob" class="form-label"
+                          >Date of Birth</label
+                        >
+                        <input
+                          type="date"
+                          id="dob"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="gender" class="form-label">Gender</label>
+                        <select class="form-control" id="gender">
+                          <option value="">Select</option>
+                          <option value="male">Male</option>
+                          <option value="female">Female</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="nationality" class="form-label"
+                          >Nationality</label
+                        >
+                        <input
+                          type="text"
+                          id="nationality"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="idProofType" class="form-label"
+                          >ID Proof Type</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="idProofType"
+                        >
+                          <option value="">Select</option>
+                          <option value="aadhaar">Aadhaar</option>
+                          <option value="passport">Passport</option>
+                          <option value="driving_license">
+                            Driving License
+                          </option>
+                          <option value="voter_id">Voter ID</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="idProofNumber" class="form-label"
+                          >ID Proof Number</label
+                        >
+                        <input
+                          type="text"
+                          id="idProofNumber"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DigiLocker Verification -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">🔐 DigiLocker Verification</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label class="form-label d-block"
+                          >Verify via DigiLocker</label
+                        >
+                        <a href="#!" class="btn btn-info w-100">
+                          <i class="bx bx-lock-open"></i> Verify with
+                          DigiLocker</a
+                        >
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="verificationStatus" class="form-label"
+                          >Verification Status</label
+                        >
+                        <select
+                          class="form-control"
+                          id="verificationStatus"
+                          disabled
+                        >
+                          <option value="not_verified">❌ Not Verified</option>
+                          <option value="verified">✅ Verified</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="digilockerDocType" class="form-label"
+                          >DigiLocker Document Type</label
+                        >
+                        <input
+                          type="text"
+                          id="digilockerDocType"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="digilockerRefId" class="form-label"
+                          >DigiLocker Reference ID</label
+                        >
+                        <input
+                          type="text"
+                          id="digilockerRefId"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="verifiedName" class="form-label"
+                          >Verified Name</label
+                        >
+                        <input
+                          type="text"
+                          id="verifiedName"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="verifiedDob" class="form-label"
+                          >Verified DOB</label
+                        >
+                        <input
+                          type="date"
+                          id="verifiedDob"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="mb-3">
+                        <label for="verifiedAddress" class="form-label"
+                          >Verified Address</label
+                        >
+                        <input
+                          type="text"
+                          id="verifiedAddress"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="verificationDateTime" class="form-label"
+                          >Verification Date &amp; Time</label
+                        >
+                        <input
+                          type="datetime-local"
+                          id="verificationDateTime"
+                          class="form-control bg-light-subtle"
+                          placeholder=""
+                          readonly
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Booking Details -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">🛏️ Booking Details</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="checkInDate" class="form-label"
+                          >Check-in Date</label
+                        >
+                        <input
+                          type="date"
+                          id="checkInDate"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="checkOutDate" class="form-label"
+                          >Check-out Date</label
+                        >
+                        <input
+                          type="date"
+                          id="checkOutDate"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="numberOfNights" class="form-label"
+                          >Number of Nights</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          id="numberOfNights"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="numberOfRooms" class="form-label"
+                          >Number of Rooms</label
+                        >
+                        <input
+                          type="number"
+                          min="1"
+                          id="numberOfRooms"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="numberOfAdults" class="form-label"
+                          >Number of Adults</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          id="numberOfAdults"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="numberOfChildren" class="form-label"
+                          >Number of Children</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          id="numberOfChildren"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="roomType" class="form-label"
+                          >Room Type</label
+                        >
+                        <select class="form-control form-select" id="roomType">
+                          <option value="">Select</option>
+                          <option value="standard">Standard</option>
+                          <option value="deluxe">Deluxe</option>
+                          <option value="executive">Executive</option>
+                          <option value="suite">Suite</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="bedPreference" class="form-label"
+                          >Bed Preference</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="bedPreference"
+                        >
+                          <option value="">Select</option>
+                          <option value="single">Single</option>
+                          <option value="double">Double</option>
+                          <option value="twin">Twin</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="purposeOfStay" class="form-label"
+                          >Purpose of Stay</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="purposeOfStay"
+                        >
+                          <option value="">Select</option>
+                          <option value="business">Business</option>
+                          <option value="leisure">Leisure</option>
+                          <option value="family">Family</option>
+                          <option value="wedding">Wedding</option>
+                          <option value="medical">Medical</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">📍 Address</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <input
+                          type="text"
+                          id="country"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="state" class="form-label">State</label>
+                        <input
+                          type="text"
+                          id="state"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="city" class="form-label">City</label>
+                        <input
+                          type="text"
+                          id="city"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="pinCode" class="form-label">PIN Code</label>
+                        <input
+                          type="text"
+                          id="pinCode"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                      <div class="mb-3">
+                        <label for="fullAddress" class="form-label"
+                          >Full Address</label
+                        >
+                        <textarea
+                          class="form-control bg-light-subtle"
+                          id="fullAddress"
+                          rows="3"
+                          placeholder=""
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Information -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">💳 Payment Information</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="estimatedAmount" class="form-label"
+                          >Estimated Amount</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          id="estimatedAmount"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="advanceAmount" class="form-label"
+                          >Advance Amount</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          id="advanceAmount"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="paymentMethod" class="form-label"
+                          >Payment Method</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="paymentMethod"
+                        >
+                          <option value="">Select</option>
+                          <option value="cash">Cash</option>
+                          <option value="upi">UPI</option>
+                          <option value="card">Card</option>
+                          <option value="net_banking">Net Banking</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="paymentStatus" class="form-label"
+                          >Payment Status</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="paymentStatus"
+                        >
+                          <option value="">Select</option>
+                          <option value="pending">Pending</option>
+                          <option value="partial">Partial</option>
+                          <option value="paid">Paid</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional Information -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">📝 Additional Information</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="mb-3">
+                        <label for="specialRequests" class="form-label"
+                          >Special Requests</label
+                        >
+                        <textarea
+                          class="form-control bg-light-subtle"
+                          id="specialRequests"
+                          rows="3"
+                          placeholder=""
+                        ></textarea>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="foodPreference" class="form-label"
+                          >Food Preference</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="foodPreference"
+                        >
+                          <option value="">Select</option>
+                          <option value="veg">Veg</option>
+                          <option value="non_veg">Non-Veg</option>
+                          <option value="jain">Jain</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="gstNumber" class="form-label"
+                          >GST Number (Optional)</label
+                        >
+                        <input
+                          type="text"
+                          id="gstNumber"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="companyName" class="form-label"
+                          >Company Name (Optional)</label
+                        >
+                        <input
+                          type="text"
+                          id="companyName"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="mb-3">
+                        <label for="referralSource" class="form-label"
+                          >Referral Source</label
+                        >
+                        <select
+                          class="form-control form-select"
+                          id="referralSource"
+                        >
+                          <option value="">Select</option>
+                          <option value="walk_in">Walk-in</option>
+                          <option value="website">Website</option>
+                          <option value="travel_agent">Travel Agent</option>
+                          <option value="ota">OTA</option>
+                          <option value="social_media">Social Media</option>
+                          <option value="phone_call">Phone Call</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upload Documents -->
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">📎 Upload Documents</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="guestPhoto" class="form-label"
+                          >Guest Photo</label
+                        >
+                        <input
+                          type="file"
+                          id="guestPhoto"
+                          class="form-control"
+                          accept="image/*"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="idProofUpload" class="form-label"
+                          >ID Proof Upload (if DigiLocker is not used)</label
+                        >
+                        <input
+                          type="file"
+                          id="idProofUpload"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="additionalDocuments" class="form-label"
+                          >Additional Documents</label
+                        >
+                        <input
+                          type="file"
+                          id="additionalDocuments"
+                          class="form-control"
+                          multiple
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-light mb-3 rounded">
+                <div class="row justify-content-end g-2">
+                  <div class="col-lg-2">
+                    <a href="#!" class="btn btn-primary w-100">
+                      <i class="bx bx-save"></i> Submit</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Container Fluid -->
+
+        <!-- ========== Footer Start ========== -->
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 text-center">
+                <script>
+                  document.write(new Date().getFullYear());
+                </script>
+                &copy; All Rights Reserved. Design & Developed by
+                <iconify-icon
+                  icon="iconamoon:heart-duotone"
+                  class="fs-18 align-middle text-danger"
+                ></iconify-icon>
+                <a href="#" class="fw-bold footer-text" target="_blank"
+                  >ALTHARWANEYA INTEGRATED SOLUTIONS</a
+                >
+              </div>
+            </div>
+          </div>
+        </footer>
+        <!-- ========== Footer End ========== -->
+      </div>
+    </div>
+    <!-- END Wrapper -->
+
+    <!-- Vendor Javascript (Require in all Page) -->
+    <script src="assets/js/vendor.js"></script>
+
+    <!-- App Javascript (Require in all Page) -->
+    <script src="assets/js/app.js"></script>
+
+    <!-- Vector Map Js -->
+    <script src="assets/vendor/jsvectormap/js/jsvectormap.min.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world-merc.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world.js"></script>
+
+    <!-- Dashboard Js -->
+    <script src="assets/js/pages/dashboard.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  </body>
+</html>

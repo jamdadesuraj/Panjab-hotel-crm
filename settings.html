@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Title Meta -->
+    <meta charset="utf-8" />
+    <title>Punjab hotel | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fully responsive  Punjab hotel  admin panel"
+    />
+    <meta name="ALTHARWANEYA INTEGRATED SOLUTIONS" content=" Punjab hotel " />
+    <meta name="keywords" content=" Punjab hotel " />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo.webp" />
+
+    <!-- Vendor css (Require in all Page) -->
+    <link href="assets/css/vendor.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Icons css (Require in all Page) -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css (Require in all Page) -->
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Theme Config js (Require in all Page) -->
+    <script src="assets/js/config.js"></script>
+    <link
+      href="https://unpkg.com/boxicons/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- START Wrapper -->
+    <div class="wrapper">
+      <!-- ========== Topbar Start ========== -->
+      <header class="topbar">
+        <div class="container-fluid">
+          <div class="navbar-header">
+            <div class="d-flex align-items-center">
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <button type="button" class="button-toggle-menu me-2">
+                  <iconify-icon
+                    icon="solar:hamburger-menu-broken"
+                    class="fs-24 align-middle"
+                  ></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Menu Toggle Button -->
+              <div class="topbar-item">
+                <h4 class="fw-bold topbar-button pe-none text-uppercase mb-0">
+                  Welcome To Punjab hotel !
+                </h4>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+              <!-- User -->
+              <div class="dropdown topbar-item">
+                <a
+                  type="button"
+                  class="topbar-button"
+                  id="page-header-user-dropdown"
+                  data-bs-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <span class="d-flex align-items-center">
+                    <img
+                      class="rounded-circle"
+                      width="32"
+                      src="assets/images/users/avatar-1.jpg"
+                      alt="avatar-3"
+                    />
+                  </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <!-- item-->
+                  <h6 class="dropdown-header">Welcome Punjab hotel!</h6>
+
+                  <div class="dropdown-divider my-1"></div>
+
+                  <a class="dropdown-item text-danger" href="auth-signin.html">
+                    <i class="bx bx-log-out fs-18 align-middle me-1"></i
+                    ><span class="align-middle">Logout</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========== App Menu Start ========== -->
+      <div class="main-nav">
+        <!-- Sidebar Logo -->
+        <div class="logo-box">
+          <a href="index.html" class="logo-light">
+            <img
+              src="assets/images/logo.webp"
+              class="logo-lg"
+              alt="logo light"
+              style="width: 80px; height: 80px"
+            />
+          </a>
+        </div>
+
+        <!-- Menu Toggle Button (sm-hover) -->
+        <button
+          type="button"
+          class="button-sm-hover"
+          aria-label="Show Full Sidebar"
+        >
+          <iconify-icon
+            icon="solar:double-alt-arrow-right-bold-duotone"
+            class="button-sm-hover-icon"
+          ></iconify-icon>
+        </button>
+
+        <div class="scrollbar" data-simplebar>
+          <ul class="navbar-nav" id="navbar-nav">
+            <li class="menu-title">General</li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:widget-5-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Dashboard </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="add-booking.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:calendar-add-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text">Add Booking </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="booking-list.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:checklist-minimalistic-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Booking List </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="settings.html">
+                <span class="nav-icon">
+                  <iconify-icon
+                    icon="solar:settings-bold-duotone"
+                  ></iconify-icon>
+                </span>
+                <span class="nav-text"> Settings </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- ========== App Menu End ========== -->
+
+      <div class="page-content">
+        <!-- Start Container Fluid -->
+        <div class="container-xxl">
+          <div class="row">
+            <div class="col-xl-12 col-lg-12">
+              <div class="card">
+                <div class="card-header">
+                  <h4 class="card-title">General Settings</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="title" class="form-label">Username</label>
+                        <input
+                          type="text"
+                          id="title"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="title" class="form-label">Password</label>
+                        <input
+                          type="text"
+                          id="title"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="mb-3">
+                        <label for="title" class="form-label"
+                          >Confirm Password</label
+                        >
+                        <input
+                          type="text"
+                          id="title"
+                          class="form-control"
+                          placeholder=""
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-light mb-3 rounded">
+                <div class="row justify-content-end g-2">
+                  <div class="col-lg-2">
+                    <a href="#!" class="btn btn-primary w-100"
+                      ><i class="bx bx-refresh"></i> Update</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Container Fluid -->
+
+        <!-- ========== Footer Start ========== -->
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 text-center">
+                <script>
+                  document.write(new Date().getFullYear());
+                </script>
+                &copy; All Rights Reserved. Design & Developed by
+                <iconify-icon
+                  icon="iconamoon:heart-duotone"
+                  class="fs-18 align-middle text-danger"
+                ></iconify-icon>
+                <a href="#" class="fw-bold footer-text" target="_blank"
+                  >ALTHARWANEYA INTEGRATED SOLUTIONS</a
+                >
+              </div>
+            </div>
+          </div>
+        </footer>
+        <!-- ========== Footer End ========== -->
+      </div>
+    </div>
+    <!-- END Wrapper -->
+
+    <!-- Vendor Javascript (Require in all Page) -->
+    <script src="assets/js/vendor.js"></script>
+
+    <!-- App Javascript (Require in all Page) -->
+    <script src="assets/js/app.js"></script>
+
+    <!-- Vector Map Js -->
+    <script src="assets/vendor/jsvectormap/js/jsvectormap.min.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world-merc.js"></script>
+    <script src="assets/vendor/jsvectormap/maps/world.js"></script>
+
+    <!-- Dashboard Js -->
+    <script src="assets/js/pages/dashboard.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  </body>
+</html>
